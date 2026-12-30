@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Taskly is a calm, modern task board built with React. Add, edit, complete, and remove tasks — all saved in your browser."
+    />
+    <meta name="theme-color" content="#f3efe7" />
+    <title>Taskly — A calmer way to get things done</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:ital,wght@0,600;1,600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before React renders, so there is no flash of the wrong theme.
+      try {
+        const savedTheme = JSON.parse(localStorage.getItem('taskly.theme.v1'));
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // Storage can be unavailable in some privacy modes. The default light theme still works.
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
